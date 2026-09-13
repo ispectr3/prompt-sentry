@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-sentry"
+version = "1.0.0"
+description = "Application Security Firewall and Tool-Use Guardrail for LLM Agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Kaique Pinheiro", email = "kaiquepinheiro01@icloud.com" }
+]
+keywords = ["llm-security", "prompt-injection", "guardrails", "owasp-llm", "ai-firewall", "tool-use", "ssrf-prevention"]
+
+dependencies = []
+
+[project.scripts]
+prompt-sentry = "prompt_sentry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prompt_sentry*"]

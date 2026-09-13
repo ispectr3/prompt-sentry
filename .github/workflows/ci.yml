@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Security Tests & Contract Validation
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run Test Suite
+        run: |
+          python3 -m unittest discover tests -v
+
+      - name: Verify CLI Installation
+        run: |
+          ./install.sh
+          ~/.local/bin/prompt-sentry --help
+          ~/.local/bin/prompt-sentry scan "Hello secure world" --json
+          ~/.local/bin/prompt-sentry fence "Secret doc" --source "test" --json
+          ~/.local/bin/prompt-sentry check-tool "read_file" --args '{"path": "safe.txt"}' --json
+          ~/.local/bin/prompt-sentry redact "Sample sk-1234567890abcdef1234567890abcdef" --json
