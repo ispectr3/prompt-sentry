@@ -47,7 +47,11 @@ def cmd_check_tool(firewall: PromptSentryFirewall, args):
     try:
         arguments = json.loads(args.args) if args.args else {}
     except json.JSONDecodeError:
-        print("❌ Error: --args must be a valid JSON string.")
+        print("Error: --args must be a valid JSON string.", file=sys.stderr)
+        sys.exit(1)
+
+    if not isinstance(arguments, dict):
+        print("Error: --args must be a JSON object.", file=sys.stderr)
         sys.exit(1)
 
     verdict = firewall.check_tool_call(args.tool, arguments)
